@@ -7,7 +7,7 @@ const services = new Set(catalogue.offers.filter(x => x.brand === 'stack').map(x
 const money = n => 'USD ' + Number(n).toLocaleString('en-US');
 const budgetLabels = new Map(catalogue.budgets.stack.map(b => [b.id, b.upTo ? 'Up to ' + money(b.max) : b.plus ? money(b.min) + '+' : money(b.min) + '–' + b.max.toLocaleString('en-US')])
   .concat([['monthly','Monthly support'],['hourly','Hourly consultancy'],['unsure','Not sure yet']]));
-const currencies = new Set(['USD', 'EUR', 'NZD', 'AUD', 'VND']);
+const currencies = new Set(['NZD', 'USD', 'EUR', 'AUD']);
 const escapeHtml = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Best-effort per-instance burst protection, not a distributed rate limit.

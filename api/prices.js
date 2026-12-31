@@ -6,14 +6,14 @@ function createHandler(load = () => import('../premium/prices.mjs')) {
       return res.status(405).json({error:'Method not allowed'});
     }
     const currency = req.query?.currency || 'USD';
-    if (typeof currency !== 'string' || !['USD','EUR','NZD','AUD','VND'].includes(currency)) {
+    if (typeof currency !== 'string' || !['NZD','USD','EUR','AUD'].includes(currency)) {
       res.setHeader('Cache-Control','no-store'); return res.status(400).json({error:'Unsupported currency'});
     }
     try {
       const {convertedCatalogue} = await load();
       const catalogue = await convertedCatalogue(currency);
-      const {priceCacheSeconds} = await import('../premium/pricing.mjs');const seconds = priceCacheSeconds();
-      res.setHeader('Cache-Control', seconds > 0 ? `public, max-age=${Math.min(300, seconds)}, s-maxage=${seconds}` : 'no-store');
+      const {PRICE_CACHE_SECONDS} = await import('../premium/pricing.mjs');
+      res.setHeader('Cache-Control', `public, max-age=300, s-maxage=${PRICE_CACHE_SECONDS}, stale-while-revalidate=60`);
       return res.status(200).json(catalogue);
     } catch {
       res.setHeader('Cache-Control','no-store');

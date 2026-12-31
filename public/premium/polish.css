@@ -306,52 +306,6 @@
   margin-top: 8px;
 }
 
-/* A real website detail supports the explainer instead of a vacant right half. */
-.guide-teaser-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 72px);
-}
-.guide-teaser-grid > div,
-.guide-teaser-grid > figure {
-  min-width: 0;
-}
-.guide-teaser-grid h2 {
-  font-size: clamp(34px, 3.8vw, 54px);
-}
-.guide-visual {
-  position: relative;
-  padding: 22px;
-  background: var(--stage-tint);
-  border: 1px solid var(--stage-line);
-  border-radius: 4px;
-  box-shadow: 9px 9px 0 var(--stage-paper);
-}
-.guide-visual img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--stage-line);
-  border-radius: 3px;
-}
-.guide-journey {
-  width: min(250px, 80%);
-  margin: 0 auto 20px;
-  color: var(--stage-accent);
-}
-.guide-journey svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.guide-visual figcaption {
-  margin-top: 14px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: inherit;
-}
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .premium-site .package-card:is(:hover, :focus-within) {
     transform: translateY(-5px);
@@ -364,13 +318,6 @@
   .process-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .guide-teaser-grid {
-    gap: 28px;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  }
-  .guide-visual {
-    padding: 14px;
-  }
 }
 @media (max-width: 760px) {
   .hero.swift h1 {
@@ -380,16 +327,6 @@
     grid-column: 1;
     grid-row: auto;
     margin: 18px 0 0;
-  }
-  .guide-teaser-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-  .guide-visual {
-    width: 100%;
-    max-width: 560px;
-    justify-self: center;
-    box-shadow: 5px 5px 0 var(--stage-paper);
   }
   .restored-faq {
     grid-template-columns: minmax(0, 1fr);
@@ -536,30 +473,6 @@
 @media (max-width:360px){.premium-site h1{font-size:34px}}
 @media (max-width:1000px){.premium-site .package-grid:has(> :nth-child(3):last-child){grid-template-columns:1fr}}
 
-/* 25/10 FIX 7: the website & SEO guide gets a visual hero, a stats band and an artefact per section */
-.premium-site .business-guide header{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px 6%;align-items:center;max-width:none}
-.premium-site .business-guide header>div{max-width:720px}
-.premium-site .business-guide header .lead{margin-top:24px}
-.premium-site .guide-hero-visual{margin:0;position:relative}
-.premium-site .guide-hero-visual img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
-.premium-site .guide-hero-visual .guide-journey{margin-bottom:14px}
-.premium-site .guide-hero-visual figcaption{font-size:12px;color:#55605a;margin-top:10px}
-.premium-site .guide-stats{background:#f1ece2;border:0;border-radius:8px;padding:34px 36px;gap:28px;margin:56px 0 22px}
-.premium-site .guide-stats strong{color:#232823}
-.premium-site .guide-stat a{white-space:nowrap}
-.premium-site .business-guide section{padding-block:48px}
-.premium-site .business-guide section .guide-art{grid-column:2;margin:14px 0 0}
-.premium-site .business-guide section .guide-art .detail-figure{max-width:560px}
-.premium-site .guide-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.premium-site .guide-channels>div{border:1px solid var(--line);border-radius:6px;padding:18px 16px 16px;background:#fffdf8;font-size:14px;line-height:1.4;color:#232823}
-.premium-site .guide-channels svg{width:28px;height:28px;display:block;margin-bottom:12px;fill:none;stroke:#a8422c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.premium-site .business-guide .hero-actions{margin-top:36px}
-.premium-site .business-guide .hero-actions .inline-link{white-space:nowrap}
-@media (max-width:1050px){.premium-site .business-guide header{grid-template-columns:1fr;gap:32px}.premium-site .business-guide header>div{max-width:none}}
-@media (max-width:760px){.premium-site .business-guide section .guide-art{grid-column:1}.premium-site .guide-channels{grid-template-columns:1fr 1fr}.premium-site .guide-stats{padding:24px 20px;margin-top:36px}.premium-site .guide-channels>div:last-child{grid-column:1/-1}}
-.premium-site .guide-stat{display:flex;flex-direction:column}
-.premium-site .guide-stat a{margin-top:auto;align-self:flex-start}
-
 /* 25/10 S7/T7: hover and focus feedback on the controls that had none; two Stackcraft greys lifted above 4.5:1 */
 .premium-site .field :is(input,textarea):not(:disabled){transition:border-color .2s,background .2s,box-shadow .2s}
 .premium-site .field :is(input,textarea):not(:disabled):is(:hover,:focus-visible){border-color:var(--focus-ring);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus-ring) 18%,transparent)}
@@ -569,7 +482,7 @@
 .premium-site .project-card:is(:hover,:focus-within) .project-preview{box-shadow:0 16px 36px rgba(20,30,20,.18);transform:translateY(-3px)}
 .premium-site .wordmark{transition:opacity .2s}
 .premium-site .wordmark:is(:hover,:focus-visible){opacity:.72}
-.premium-site :is(.fx-credit,.form-note a,.chat-disclaimer a,.legal a,.guide-stat a,.guide-sources a,.travel-terms-link,.scope-link,.restored-constraint a):is(:hover,:focus-visible){text-decoration-thickness:2px;text-underline-offset:4px}
+.premium-site :is(.fx-credit,.form-note a,.chat-disclaimer a,.legal a,.travel-terms-link,.scope-link,.restored-constraint a):is(:hover,:focus-visible){text-decoration-thickness:2px;text-underline-offset:4px}
 .premium-site .footer :is(.fx-credit,.legal a):is(:hover,:focus-visible){color:#fff}
 .premium-site.swift .showcase-section :is(.inline-link,.showcase-all a,.preview-expand):is(:hover,:focus-visible){color:#fbeee8;border-color:#fbeee8;text-decoration-thickness:2px}
 .premium-site.stack .case-image figcaption{color:#3f4b48}
@@ -656,9 +569,6 @@
 
 /* 28/10 audit M1: no orphaned last word in the update-options heading. */
 .update-options-heading h2{text-wrap:balance}
-/* 28/10 audit M2/L3: the Japanese hero breaks only at the zero-width spaces in its string; the Russian hero fits two lines on phones. */
-html[lang="ja"] .hero.swift h1{word-break:keep-all;font-size:clamp(36px,4.3vw,62px)}
-@media(max-width:760px){html[lang="ja"] .hero.swift h1{font-size:clamp(34px,9vw,60px)}html[lang="ru"] .hero.swift h1{font-size:clamp(36px,9vw,60px)}}
 
 /* 29/10 pricing release: three starting points, grouped price tables, tiered service pages. */
 .hero-price-item a{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -720,11 +630,6 @@ html[lang="ja"] .hero.swift h1{word-break:keep-all;font-size:clamp(36px,4.3vw,62
 .offer-row--product .offer-price .price-unit{font-size:13px}
 .offer-row--product .offer-price .tax-note{font-size:12px}
 .offer-row--product .offer-price .inline-link{margin-top:8px;font-size:14px}
-.promo-price{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--accent,#a8422c);background:var(--link-hover-bg,#f1e0d5);font-size:13px;line-height:1.45}
-.promo-price .promo-label{font-weight:600;display:block}
-.promo-price .amount{font-size:16px!important;font-weight:600}
-.stack .promo-price{background:#dbe9e6;border-left-color:#216a78}
-.services-section .promo-price{background:rgba(255,255,255,.08)}
 
 /* Service pages with several sizes: a short comparison before the scope notes. */
 .tiers{padding:44px 0 56px;border-top:1px solid var(--line)}
@@ -769,8 +674,11 @@ html[lang="ja"] .hero.swift h1{word-break:keep-all;font-size:clamp(36px,4.3vw,62
  .offer-row--product .offer-price .amount,.pathway-price,.from-price .amount{white-space:normal;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.pathway,.offer-row--product h3 a,.pathway-list a{transition:none}}
-/* Offer conditions beside each Da Nang price; enquiry commitment note. */
-.promo-price .promo-terms{display:block;margin-top:4px;font-size:12px;line-height:1.5;opacity:.88}
+/* Enquiry commitment note. */
 .form-commitment{font-weight:500}
 .tier-grid{align-items:stretch}
 .tier-grid .tier-card{display:flex;flex-direction:column;height:100%}
+
+/* 31/12 NZD by default: the HTML carries USD, so amounts are held (space kept) until site.js has the first price response, for at most 1.2s. */
+@media (scripting:enabled){.premium-site:not(.fx-ready) span[data-price]{animation:fx-hold 1.2s step-end}}
+@keyframes fx-hold{from{visibility:hidden}to{visibility:visible}}
