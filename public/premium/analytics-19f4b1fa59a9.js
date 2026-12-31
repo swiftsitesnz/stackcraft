@@ -7,7 +7,7 @@
   const data=JSON.parse(dataEl.textContent),config=data.analytics;
   if(!config || !/^G-[A-Z0-9]{6,20}$/.test(config.measurementId))return;
   const id=config.measurementId,cookieLifetime=180*24*60*60;
-  const validLocale=['en','vi','ru','zh-Hans','es','fr','ko','ja','af'].includes(data.locale);
+  const validLocale=['en','fr','es'].includes(data.locale);
   const productionHost={swift:'www.swiftsites.nz',stack:'stackcraft.co.nz'}[data.brand];
   const production=location.protocol==='https:' && location.hostname===productionHost;
   const knownPage=config.pageLocation?.startsWith('https://'+productionHost+'/') && !/[?#]/.test(config.pageLocation);
@@ -46,7 +46,6 @@
       if(!enabled())return;
       const fields={...pageContext(),send_to:id,site_brand:data.brand,site_language:data.locale,form_type:input.onsite===true?'on_site':'contact'};
       if(Array.isArray(config.services) && config.services.includes(input.service))fields.service_type=input.service;
-      if(data.locale==='vi' && new URLSearchParams(location.search).get('offer')==='danang-2026')fields.offer_id='danang-2026';
       command('event','generate_lead',fields);
     }
   });

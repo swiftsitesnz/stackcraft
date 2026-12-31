@@ -62,22 +62,5 @@
       { "id": "b25000", "min": 25000, "max": 25000, "plus": true }
     ],
     "extra": ["monthly", "hourly"]
-  },
-  "campaigns": [
-    {
-      "id": "danang-2026",
-      "locales": ["vi"],
-      "discount": 0.5,
-      "recurringMonths": 12,
-      "timezone": "Asia/Ho_Chi_Minh",
-      "startsAt": "2026-10-26T00:00:00+07:00",
-      "endsAt": "2026-11-30T00:00:00+07:00",
-      "deadlineNote": "Published Vietnamese wording is 'Ký hợp đồng trước ngày 30/11/2026' (sign before 30 Nov), so the last eligible signing day is 29 Nov and the campaign ends at 00:00 on 30 Nov Vietnam time. If Eli confirms 'through 30 November', change endsAt to 2026-12-01T00:00:00+07:00 and the Vietnamese deadline line together.",
-      "eligibility": "Vietnamese businesses operating in Da Nang",
-      "appliesTo": "base service fees; excludes tax and third-party costs",
-      "status": "proposed-scope",
-      "statusNote": "PROPOSED, awaiting Eli: the entry products are already customer-paid target prices, so they are not discounted again. The campaign keeps applying 50% to every established service whose standard price is unchanged. The Vietnamese offer line changes from 'all services' to 'services marked with a Da Nang price' (draft, not native-reviewed).",
-      "eligible": ["flagship", "commerce", "care", "search", "seo", "consult", "discovery", "training", "ai", "app", "platform", "mobile", "ops"]
-    }
-  ]
+  }
 }

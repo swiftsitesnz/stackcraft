@@ -5,15 +5,13 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import catalogue from '../premium/catalogue.json' with {type:'json'};
 import dictionaries from '../premium/dictionaries.json' with {type:'json'};
-import {priceCacheSeconds,offersFor,productById,pagesFor,productsOnPage,groupsFor,campaignById,campaignActive,campaignEligible,promotionalRange,recurringCharges,displayEntries,formatUSDRange,budgetIds} from '../premium/pricing.mjs';
+import {CURRENCIES,offersFor,productById,pagesFor,productsOnPage,groupsFor,displayEntries,formatUSDRange,budgetIds} from '../premium/pricing.mjs';
 import {convertedCatalogue} from '../premium/prices.mjs';
 import {renderPage,brandPages} from '../premium/render.mjs';
 
 const UNITS=['projectUnit','auditUnit','monthUnit','hourUnit','programmeUnit','engagementUnit'];
-const danang=campaignById('danang-2026');
-const fixture={discount:.5,recurringMonths:12,eligible:['x'],startsAt:'2026-01-01T00:00:00+07:00',endsAt:'2027-01-01T00:00:00+07:00'};
 
-test('catalogue products are complete, unique and translated in all nine languages',()=>{
+test('catalogue products are complete, unique and translated in every language',()=>{
  const ids=catalogue.offers.map(o=>o.id);assert.equal(new Set(ids).size,ids.length);
  const groups=new Set(catalogue.groups.map(g=>g.brand+':'+g.id));
  for(const o of catalogue.offers){
@@ -35,50 +33,20 @@ test('approved entry ranges are published as customer-paid prices',()=>{
  assert.deepEqual([productById('commerce').min,productById('commerce').plus],[15000,true]);
 });
 
-test('a 50% campaign halves standard prices exactly, including fractional dollars',()=>{
- assert.deepEqual(promotionalRange({id:'x',min:5000,max:5000,unit:'projectUnit'},fixture),{min:2500,max:2500,plus:false,unit:'projectUnit'});
- const consult=promotionalRange(productById('consult'),danang);assert.equal(consult.min,174.5);assert.equal(formatUSDRange(consult,'en'),'USD 174.50');
+test('no promotion, discount or campaign is published anywhere',()=>{
+ assert.equal('campaigns' in catalogue,false);assert.equal(Object.keys(displayEntries()).some(k=>k.includes('~')),false);
  assert.equal(formatUSDRange(productById('consult'),'en'),'USD 349');
+ for(const brand of ['swift','stack'])for(const locale of Object.keys(dictionaries))for(const page of brandPages(brand)){const html=renderPage(brand,locale,page);assert.doesNotMatch(html,/promo-|data-campaign|danang-2026|da-nang-offer/,brand+'/'+locale+'/'+page)}
 });
 
-test('recurring discounts last at most twelve months, then the standard rate applies',()=>{
- const x={id:'x'};const first=recurringCharges(250,fixture,12,x);assert.equal(first.reduce((a,b)=>a+b,0),1500);assert.ok(first.every(v=>v===125));
- const two=recurringCharges(250,fixture,24,x);assert.equal(two.slice(12).reduce((a,b)=>a+b,0),3000);assert.ok(two.slice(12).every(v=>v===250));
- assert.equal(recurringCharges(250,fixture,6,x).length,6);
- assert.ok(recurringCharges(250,fixture,12).every(v=>v===250),'no product means no discount');
- assert.ok(recurringCharges(49,danang,12,productById('caretech')).every(v=>v===49),'entry care plan is never discounted');
- assert.equal(recurringCharges(250,danang,12,productById('care'))[0],125);
-});
-
-test('entry products are never discounted a second time, on any code path',()=>{
- const entry=catalogue.offers.filter(o=>o.status==='new'||o.status==='repriced');
- assert.ok(entry.length>=13);
- const during=new Date('2026-11-10T10:00:00+07:00');const shown=displayEntries(during);
- for(const o of entry){assert.equal(campaignEligible(danang,o),false,o.id);assert.equal(promotionalRange(o,danang),null,o.id);assert.equal(shown[o.id+'~'+danang.id],undefined,o.id)}
- for(const id of danang.eligible){const o=productById(id);assert.ok(o,id);assert.notEqual(o.status,'new',id);assert.ok(shown[id+'~'+danang.id],id)}
- const vi=renderPage('swift','vi','investment');
- for(const o of entry.filter(o=>o.brand==='swift'))assert.ok(!vi.includes(`data-price="${o.id}~danang-2026"`),o.id);
-});
-
-test('the campaign window uses Vietnam time and closes at the published deadline',()=>{
- assert.equal(danang.timezone,'Asia/Ho_Chi_Minh');
- assert.equal(campaignActive(danang,new Date('2026-11-29T23:59:59+07:00')),true);
- assert.equal(campaignActive(danang,new Date('2026-11-29T16:59:59Z')),true);
- assert.equal(campaignActive(danang,new Date('2026-11-30T00:00:00+07:00')),false);
- assert.equal(campaignActive(danang,new Date('2026-11-29T17:00:00Z')),false);
- assert.equal(campaignActive(danang,new Date('2026-10-25T23:59:59+07:00')),false);
- assert.equal(Object.keys(displayEntries(new Date('2026-12-01T00:00:00+07:00'))).some(k=>k.includes('~')),false);
-});
-
-test('conversion applies the discount in USD first, converts once, and fails rather than mislabel',async()=>{
- const fetcher=async()=>({ok:true,json:async()=>({result:'success',base_code:'USD',time_last_update_unix:Math.floor(Date.now()/1000),rates:{EUR:.9,NZD:1.6,AUD:1.5,VND:25000}})});
- const now=new Date();const out=await convertedCatalogue('VND',fetcher,now);
- assert.equal(out.prices.compact.min,450*25000);assert.equal(out.prices.consult.min,349*25000);
- if(campaignActive(danang,now))assert.equal(out.prices['consult~danang-2026'].min,Math.round(174.5*25000));
- const usd=await convertedCatalogue('USD',fetcher,new Date('2026-11-10T10:00:00+07:00'));assert.equal(usd.prices['consult~danang-2026'].min,174.5);
+test('conversion converts each USD amount once and fails rather than mislabel',async()=>{
+ const fetcher=async()=>({ok:true,json:async()=>({result:'success',base_code:'USD',time_last_update_unix:Math.floor(Date.now()/1000),rates:{EUR:.9,NZD:1.6,AUD:1.5}})});
+ const out=await convertedCatalogue('NZD',fetcher);
+ assert.equal(out.prices.compact.min,720);assert.equal(out.prices.consult.min,Math.round(349*1.6));
+ const usd=await convertedCatalogue('USD',fetcher);assert.equal(usd.prices.consult.min,349);
  assert.equal(usd.prices['budget:swift:b-500'].upTo,true);
  const {convertedCatalogue:fresh}=await import('../premium/prices.mjs?fail='+Math.random());
- await assert.rejects(fresh('VND',async()=>{throw Error('offline')}),/offline/);
+ await assert.rejects(fresh('NZD',async()=>{throw Error('offline')}),/offline/);
 });
 
 test('enquiry forms list every current product and budgets small enough for entry work',()=>{
@@ -91,7 +59,7 @@ test('enquiry forms list every current product and budgets small enough for entr
   const budgets=[...budget.matchAll(/value="([^"]*)"/g)].map(m=>m[1]).filter(v=>v!=='unsure');
   for(const b of budgets)assert.ok(budgetIds(brand).includes(b),b);
   assert.ok(budget.includes('Up to USD 500'),brand+' smallest budget band');assert.ok(!budget.includes('≤'));
-  assert.ok(renderPage(brand,'vi','contact').includes('Tối đa USD 500'));assert.ok(html.includes(dictionaries.en.enquiryNoCharge));
+  assert.ok(renderPage(brand,'fr','contact').includes(dictionaries.fr.budgetUpTo+' USD 500'));assert.ok(html.includes(dictionaries.en.enquiryNoCharge));
   assert.ok(!budget.includes('5,000–9,000'));
  }
  const faq=renderPage('swift','en','');for(const m of faq.matchAll(/service=([a-z]+)/g))assert.ok(m[1]==='unsure'||productById(m[1]),m[1]);
@@ -115,33 +83,26 @@ test('pricing files are identical to the recorded lock shared with the sibling r
 function runSite({locale='en',saved=null,fetchOk=true}){
  const store=new Map(saved?[['premium-currency',saved]]:[]);const fetched=[];const listeners={};
  const el=(extra={})=>new Proxy({value:'USD',textContent:'',dataset:{},classList:{toggle(){},add(){},remove(){},contains(){return false}},style:{},options:[],elements:{},addEventListener(t,f){listeners[t]=f},setAttribute(){},removeAttribute(){},getAttribute(){return null},querySelector(){return el()},querySelectorAll(){return []},closest(){return null},focus(){},remove(){},...extra},{get(t,k){return k in t?t[k]:undefined},set(t,k,v){t[k]=v;return true}});
- const currency=el();const amount=el({dataset:{price:'compact'},textContent:'USD 450–800'});
- const data={locale,page:'',words:{menu:'Menu',close:'Close',fxUpdated:'Updated',fxUnavailable:'Unavailable'},basePrices:displayEntries(),campaign:null};
- const document={getElementById:id=>id==='site-data'?el({textContent:JSON.stringify(data)}):null,querySelector:s=>s==='#currency'?currency:s==='.enquiry-form'?null:el(),querySelectorAll:s=>s==='[data-price]'?[amount]:[],addEventListener(){}};
- const window={};const ctx={window,document,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},location:{search:'',hash:'',assign(){}},fetch:async url=>{fetched.push(url);if(!fetchOk)return {ok:false};const c=new URL(url,'https://x').searchParams.get('currency');return {ok:true,json:async()=>({currency:c,date:new Date().toISOString(),prices:{compact:{min:c==='USD'?450:450*(c==='VND'?25000:.9),max:c==='USD'?800:800*(c==='VND'?25000:.9),plus:false}}})}},Intl,Date,URL,URLSearchParams,JSON,Math,Number,String,Object,Array,Error,Promise,console,setTimeout,IntersectionObserver:undefined};
+ const shell=el();const shown=[];shell.classList.add=c=>shown.push(c);const currency=el();const amount=el({dataset:{price:'compact'},textContent:'USD 450–800'});
+ const data={locale,page:'',words:{menu:'Menu',close:'Close',fxUpdated:'Updated',fxUnavailable:'Unavailable'},basePrices:displayEntries()};
+ const document={getElementById:id=>id==='site-data'?el({textContent:JSON.stringify(data)}):null,querySelector:s=>s==='#currency'?currency:s==='.enquiry-form'?null:s==='.premium-site'?shell:el(),querySelectorAll:s=>s==='[data-price]'?[amount]:[],addEventListener(){}};
+ const window={};const ctx={window,document,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},location:{search:'',hash:'',assign(){}},fetch:async url=>{fetched.push(url);if(!fetchOk)return {ok:false};const c=new URL(url,'https://x').searchParams.get('currency');return {ok:true,json:async()=>({currency:c,date:new Date().toISOString(),prices:{compact:{min:c==='USD'?450:450*(c==='NZD'?1.6:.9),max:c==='USD'?800:800*(c==='NZD'?1.6:.9),plus:false}}})}},Intl,Date,URL,URLSearchParams,JSON,Math,Number,String,Object,Array,Error,Promise,console,setTimeout,IntersectionObserver:undefined};
  vm.runInNewContext(fs.readFileSync(new URL('../public/premium/site.js',import.meta.url),'utf8'),ctx);
- return {store,fetched,currency,amount,flush:()=>new Promise(r=>setTimeout(r,20))};
+ return {store,fetched,currency,amount,shown,flush:()=>new Promise(r=>setTimeout(r,20))};
 }
-test('currency precedence: a saved choice wins; Vietnamese pages default to VND without saving it',async()=>{
- let s=runSite({locale:'vi',saved:'EUR'});await s.flush();assert.ok(s.fetched[0].includes('currency=EUR'));assert.equal(s.store.get('premium-currency'),'EUR');
- s=runSite({locale:'vi'});await s.flush();assert.ok(s.fetched[0].includes('currency=VND'));assert.equal(s.store.has('premium-currency'),false);assert.equal(s.currency.value,'VND');assert.ok(s.amount.textContent.startsWith('≈ VND'));
- s=runSite({locale:'en'});await s.flush();assert.equal(s.fetched.length,0);
- s=runSite({locale:'vi',fetchOk:false});await s.flush();assert.equal(s.currency.value,'USD');assert.equal(s.amount.textContent,'USD 450–800');assert.equal(s.store.has('premium-currency'),false);
+test('currency precedence: a saved choice wins; every language otherwise starts in NZD without saving it',async()=>{
+ let s=runSite({locale:'fr',saved:'EUR'});await s.flush();assert.equal(s.fetched.length,1);assert.ok(s.fetched[0].includes('currency=EUR'));assert.equal(s.store.get('premium-currency'),'EUR');assert.equal(s.currency.value,'EUR');
+ for(const locale of Object.keys(dictionaries)){s=runSite({locale});await s.flush();assert.ok(s.fetched[0].includes('currency=NZD'),locale);assert.equal(s.store.has('premium-currency'),false);assert.equal(s.currency.value,'NZD');assert.ok(s.amount.textContent.startsWith('≈ NZD'));assert.deepEqual(s.shown,['fx-ready'])}
+ s=runSite({saved:'USD'});await s.flush();assert.equal(s.fetched.length,0,'a saved USD choice needs no rates');assert.equal(s.currency.value,'USD');assert.equal(s.amount.textContent,'USD 450–800');assert.deepEqual(s.shown,['fx-ready']);
+ s=runSite({saved:'VND'});await s.flush();assert.ok(s.fetched[0].includes('currency=NZD'),'a withdrawn currency falls back to the default');
+ s=runSite({fetchOk:false});await s.flush();assert.equal(s.currency.value,'USD');assert.equal(s.amount.textContent,'USD 450–800');assert.equal(s.store.has('premium-currency'),false);assert.deepEqual(s.shown,['fx-ready'],'amounts are revealed when rates fail');
 });
-
-test('price caches never outlive the campaign window',()=>{
- assert.equal(priceCacheSeconds(new Date('2026-11-29T23:30:00+07:00')),1800);
- assert.equal(priceCacheSeconds(new Date('2026-11-29T23:59:59+07:00')),1);
- assert.equal(priceCacheSeconds(new Date('2026-11-10T10:00:00+07:00')),3600);
- assert.equal(priceCacheSeconds(new Date('2026-12-02T10:00:00+07:00')),3600);
+test('the selector offers four currencies, NZD first, and site.js accepts the same list',()=>{
+ assert.deepEqual(CURRENCIES,['NZD','USD','EUR','AUD']);
+ for(const locale of Object.keys(dictionaries)){const html=renderPage('swift',locale,'');const select=html.slice(html.indexOf('<select id="currency"'),html.indexOf('</select>',html.indexOf('<select id="currency"')));assert.deepEqual([...select.matchAll(/<option>([A-Z]{3})/g)].map(m=>m[1]),CURRENCIES)}
+ assert.ok(fs.readFileSync(new URL('../public/premium/site.js',import.meta.url),'utf8').includes("['"+CURRENCIES.join("','")+"'].includes(saved)"));
 });
 
 test('FAQ prices come from the catalogue and convert with the rest of the page',()=>{
  for(const loc of Object.keys(dictionaries)){const html=renderPage('swift',loc,'');assert.ok(!/\{(fix|store)\}/.test(html),loc);assert.ok(html.includes('data-price="from:swift:fix"'),loc);assert.ok(html.includes('data-price="from:swift:commerce"'),loc)}
-});
-
-test('Vietnamese promo prices carry the offer conditions beside them',()=>{
- const html=renderPage('swift','vi','services/care');
- if(campaignActive(danang,new Date())){assert.ok(html.includes('promo-terms'));assert.ok(html.includes('30/11/2026'));assert.ok(html.includes('12 tháng'))}
- assert.ok(!renderPage('swift','en','services/care').includes('promo-price'));
 });

@@ -4,6 +4,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:locale(vi|ru|zh-Hans|ko|ja|af)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(vi|ru|zh-Hans|ko|ja|af)/:path(.*)",
+      "destination": "/:path",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

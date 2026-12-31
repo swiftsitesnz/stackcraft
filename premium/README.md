@@ -1,7 +1,7 @@
 # Premium site implementation
 
-The versioned catalogue and all nine locale dictionaries live in `premium/`.
-USD is canonical; EUR, NZD, AUD and VND are display conversions using server-side validated reference rates. Currency and language are independent. The public UI does not state an unconfirmed billing entity or tax registration.
+The versioned catalogue and the locale dictionaries live in `premium/`. The published languages are listed once, in `premium/languages.mjs`.
+USD is canonical; NZD, EUR and AUD are display conversions using server-side validated reference rates. NZD is shown by default; a visitor's saved choice wins, and USD is the fallback when rates are unavailable. Currency and language are independent. The public UI does not state an unconfirmed billing entity or tax registration.
 
 SwiftSites uses Next.js. Run `npm run build` and `npm run test:premium`.
 Stackcraft uses the shared renderer to build static pages into `dist` and Vercel root `api` functions for contact/prices. Run `npm run build` and `npm run test:api` there.

@@ -6,16 +6,17 @@ import {createHash} from 'node:crypto';
 import {measurementId} from '../premium/analytics.mjs';
 import {renderPage,languages} from '../premium/render.mjs';
 import dictionaries from '../premium/dictionaries.json' with {type:'json'};
+import {retiredLocales} from '../premium/languages.mjs';
 
-const source=fs.readFileSync(new URL('../public/premium/analytics-4aaed0be9cea.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../public/premium/analytics-19f4b1fa59a9.js',import.meta.url),'utf8');
 const id='G-TEST123456'; // Synthetic fixture, never written into the site config.
-function harness({brand='swift',hostname=brand==='swift'?'www.swiftsites.nz':'stackcraft.co.nz',protocol='https:',locale='vi',page='contact',idValue=id,pageLocation,disabled=false}={}){
+function harness({brand='swift',hostname=brand==='swift'?'www.swiftsites.nz':'stackcraft.co.nz',protocol='https:',locale='fr',page='contact',idValue=id,pageLocation,disabled=false}={}){
   const callbacks={},scripts=[];
   const data={brand,locale,page,analytics:{measurementId:idValue,pageLocation:pageLocation??'https://'+(brand==='swift'?'www.swiftsites.nz':'stackcraft.co.nz')+'/'+(locale==='en'?'':locale+'/')+page,pageTitle:'Contact — SwiftSites',services:brand==='swift'?['web','commerce','care']:['app','ai','automation']}};
   const document={referrer:'https://search.example/private-person?email=person@example.test',getElementById:()=>({textContent:JSON.stringify(data)}),querySelector(){throw Error('Analytics must not depend on interface controls')},createElement:()=>({}),head:{appendChild(script){scripts.push(script)}}};
   const localStorage={getItem(){throw Error('No consent store is used')},setItem(){throw Error('No consent store is used')}};
   const window={['ga-disable-'+idValue]:disabled,addEventListener(type,fn){callbacks[type]=fn}};
-  const ctx=vm.createContext({window,document,localStorage,location:{protocol,hostname,search:'?offer=danang-2026&email=person@example.test#secret'},URL,URLSearchParams,Date});
+  const ctx=vm.createContext({window,document,localStorage,location:{protocol,hostname,search:'?offer=anything&email=person@example.test#secret'},URL,URLSearchParams,Date});
   vm.runInContext(source,ctx);
   const commands=()=>JSON.parse(JSON.stringify((window.dataLayer||[]).map(args=>Array.from(args))));
   return {window,scripts,commands,data,callbacks,rerun:()=>vm.runInContext(source,ctx)};
@@ -30,7 +31,7 @@ test('automatic startup loads one tag and one sanitized view without controls or
   const h=harness();h.rerun();h.callbacks.pageshow({persisted:false});
   assert.equal(h.scripts.length,1);assert.equal(h.scripts[0].src,'https://www.googletagmanager.com/gtag/js?id='+id);
   const views=h.commands().filter(c=>c[0]==='event'&&c[1]==='page_view');assert.equal(views.length,1);
-  assert.equal(views[0][2].page_location,'https://www.swiftsites.nz/vi/contact');assert.equal(views[0][2].page_referrer,'https://search.example/');
+  assert.equal(views[0][2].page_location,'https://www.swiftsites.nz/fr/contact');assert.equal(views[0][2].page_referrer,'https://search.example/');
   assert.ok(!JSON.stringify(h.commands()).includes('person@example.test'));assert.ok(!JSON.stringify(h.commands()).includes('private-person'));
 });
 test('analytics collection never enables advertising or Google Signals',()=>{
@@ -48,12 +49,13 @@ test('preview hosts, HTTP, unknown locales and unsafe route URLs never collect',
 test('lead payload excludes names, emails, messages, budgets and arbitrary service values',()=>{
   const h=harness();h.window.premiumAnalytics.lead({service:'web',onsite:true,name:'Secret Name',email:'person@example.test',message:'secret brief',budget:'private budget'});
   const lead=h.commands().find(c=>c[1]==='generate_lead')[2];
-  assert.deepEqual(Object.keys(lead).sort(),['page_location','page_title','page_referrer','send_to','site_brand','site_language','form_type','service_type','offer_id'].sort());
-  assert.equal(lead.form_type,'on_site');assert.equal(lead.offer_id,'danang-2026');assert.equal(lead.service_type,'web');
+  assert.deepEqual(Object.keys(lead).sort(),['page_location','page_title','page_referrer','send_to','site_brand','site_language','form_type','service_type'].sort());
+  assert.equal(lead.form_type,'on_site');assert.equal(lead.service_type,'web');
   h.window.premiumAnalytics.lead({service:'person@example.test',onsite:'private text'});
   const last=h.commands().at(-1)[2];assert.equal(last.service_type,undefined);assert.equal(last.form_type,'contact');
   for(const secret of ['Secret Name','person@example.test','secret brief','private budget'])assert.ok(!JSON.stringify(h.commands()).includes(secret));
-  const en=harness({locale:'en'});en.window.premiumAnalytics.lead();assert.equal(en.commands().at(-1)[2].offer_id,undefined);
+  for(const locale of Object.keys(languages)){const h=harness({locale});assert.equal(h.scripts.length,1,locale+' is in the runtime allow-list')}
+  for(const locale of retiredLocales)assert.equal(harness({locale}).scripts.length,0,locale);
 });
 test('back-forward-cache restore emits one new view without a duplicate loader',()=>{
   const h=harness();h.callbacks.pageshow({persisted:false});assert.equal(h.commands().filter(c=>c[1]==='page_view').length,1);
@@ -81,13 +83,13 @@ test('both brands render no analytics interface in any locale and disclose autom
 });
 test('Stackcraft uses its own production host and service allowlist',()=>{
   const h=harness({brand:'stack'});h.window.premiumAnalytics.lead({service:'app'});
-  const lead=h.commands().find(c=>c[1]==='generate_lead')[2];assert.equal(lead.site_brand,'stack');assert.equal(lead.service_type,'app');assert.equal(lead.page_location,'https://stackcraft.co.nz/vi/contact');
+  const lead=h.commands().find(c=>c[1]==='generate_lead')[2];assert.equal(lead.site_brand,'stack');assert.equal(lead.service_type,'app');assert.equal(lead.page_location,'https://stackcraft.co.nz/fr/contact');
   const wrongHost=harness({brand:'stack',hostname:'www.swiftsites.nz'});assert.equal(wrongHost.scripts.length,0);
 });
 
 test('runtime content hash changes the asset URL and prevents reuse of the cached opt-in script',()=>{
   const expected='/premium/analytics-'+createHash('sha256').update(source.replace(/\r\n/g,'\n')).digest('hex').slice(0,12)+'.js';
-  assert.equal(expected,'/premium/analytics-4aaed0be9cea.js');
+  assert.equal(expected,'/premium/analytics-19f4b1fa59a9.js');
   const build=fs.readFileSync(new URL('../scripts/build-static.mjs',import.meta.url),'utf8');
   const sources=[...build.matchAll(/src="(\/premium\/analytics[^"]*)"/g)].map(m=>m[1]);
   assert.equal(sources.length,2);assert.ok(sources.every(src=>src===expected));

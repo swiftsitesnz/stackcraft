@@ -18,8 +18,7 @@ Malformed IDs fail validation. Keep each brand's real stream separate.
   returns HTTP success and `success: true`. Analytics failures do not change an
   already successful enquiry into a failure message.
 - Events use an explicit allowlist: renderer-owned page URL/title, referrer origin,
-  brand, language, approved service ID, contact/on-site type and the exact Vietnamese
-  `danang-2026` offer. Raw query strings, fragments, referrer paths, names, email,
+  brand, language, approved service ID, and contact/on-site type. Raw query strings, fragments, referrer paths, names, email,
   message, budget and other form fields are excluded. No invented monetary value.
 - Advertising storage/user data/personalisation remain denied; Google Signals and
   ad personalisation are disabled in code and account settings. URL passthrough is off.
@@ -29,7 +28,7 @@ Malformed IDs fail validation. Keep each brand's real stream separate.
 
 ## Runtime cache version
 
-The loader uses a content-hashed asset pathname, `/premium/analytics-4aaed0be9cea.js`.
+The loader uses a content-hashed asset pathname, `/premium/analytics-19f4b1fa59a9.js`.
 This bypasses previously cached opt-in code at the old unversioned URL, including
 SwiftSites’ four-hour Cloudflare/browser cache. If the runtime changes, rename it
 to its new LF-normalised SHA-256 prefix and update all loader references. The cache-version test
