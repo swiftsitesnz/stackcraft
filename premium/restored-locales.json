@@ -388,5 +388,135 @@
     },
     "illustrationNote": "Ilustración del enfoque con estados de ejemplo. No es una captura del producto.",
     "confidentialNote": "La identidad y los registros del cliente se mantienen confidenciales. La ilustración muestra el enfoque, no la interfaz entregada."
+  },
+  "de": {
+    "moreWork": "Weitere Projekte",
+    "swiftWorkTitle": "Andere Unternehmen. Andere Entscheidungen.",
+    "stackWorkTitle": "Systeme, die zur Arbeit passen.",
+    "development": "In Entwicklung",
+    "inhouse": "Eigenes Studioprojekt",
+    "developmentNote": "Designvorschau. Diese Website ist in Entwicklung.",
+    "earlierNote": "Ein früheres Website-Design von Stackcraft, gezeigt als eigenes Studioprojekt.",
+    "screenshot": "Screenshot der Website",
+    "diagramNote": "Darstellung des Ablaufs zur Erläuterung des Ansatzes; kein Screenshot des Produkts.",
+    "readCase": "Projekt ansehen",
+    "back": "Zurück zu den Projekten",
+    "approach": "Der Ansatz",
+    "build": "Die Umsetzung",
+    "designDirection": "Die Gestaltungsrichtung",
+    "visit": "Website besuchen",
+    "nextProject": "Ihr nächstes Projekt",
+    "discussSimilar": "Ähnliches Projekt besprechen",
+    "beforeStart": "Bevor wir beginnen",
+    "questions": "Einige praktische Fragen.",
+    "askAbout": "Dazu anfragen",
+    "projects": {
+      "emerald": {
+        "category": "Bauberatung · Waiheke und Auckland",
+        "brief": "Eine Website für ein Unternehmen für Baumanagement und Bauberatung, mit zwei Kernleistungen und der lokalen Verbundenheit im Mittelpunkt.",
+        "approach": "Das bestehende Bild- und Wortzeichen von Emerald beibehalten. Architektur- und Küstenaufnahmen einbinden und ausgewählte Projekte im Kontext der Berufserfahrung hinter dem Unternehmen zeigen.",
+        "build": "Eine Gestaltungsrichtung mit den klar dargestellten Leistungen Projektmanagement und Beratung, Projektinformationen im Kontext und einer eigenen Seite für Projektanfragen."
+      },
+      "purchase-order-automation": {
+        "title": "Bestellungen automatisieren",
+        "category": "Netzwerk von Gesundheitsdienstleistern · Automatisierung",
+        "brief": "Jede Bestellung wurde von Hand bearbeitet, mit denselben Schritten davor und danach.",
+        "approach": "Den Prüfschritt mit den nachfolgenden Aktionen im System verknüpfen, damit sich dieselben Handgriffe nicht wiederholen.",
+        "build": "Ein Automatisierungstool, das den manuellen Aufwand pro Bestellung verringert.",
+        "constraint": "Das Fallverwaltungssystem des Kunden hat keine API. Das Tool arbeitet deshalb mit den Exporten des Systems, schreibt nie in Echtdaten, und jeder markierte Vorgang wird von einer zuständigen Person bestätigt, bevor sich etwas ändert.",
+        "steps": [
+          "Eingehender Vorgang",
+          "Verarbeitung",
+          "Aktionen im System"
+        ],
+        "illustration": [
+          "Fehlerfrei",
+          "Markiert",
+          "Gesperrt",
+          "Prüfperson"
+        ]
+      },
+      "referral-matching": {
+        "title": "Zuordnung von Überweisungen",
+        "category": "Netzwerk von Gesundheitsdienstleistern · Individuelle Tools",
+        "brief": "Um eine Überweisung einem Dienstleister zuzuordnen, mussten Vertragsregeln und Verfügbarkeit jedes Mal von Hand geprüft werden.",
+        "approach": "Die Zuordnungsregeln in ein eigens entwickeltes Tool übertragen, damit dieselben Schritte jedes Mal gleich ablaufen.",
+        "build": "Ein Zuordnungstool, das den Zeitaufwand für die Zuordnung von Hand verringert.",
+        "constraint": "Die Zuordnung musste die Vertragsregeln der Kostenträger und die Verfügbarkeit der Dienstleister berücksichtigen, die in einem System ohne API liegt; das Tool liest Exporte und ordnet die Vorschläge nach Eignung, die endgültige Entscheidung trifft die Koordination.",
+        "steps": [
+          "Überweisung",
+          "Zuordnungslogik",
+          "Nächster Schritt"
+        ],
+        "illustration": [
+          "Eingang",
+          "Vorschläge",
+          "Prüfung",
+          "Bestätigt"
+        ]
+      },
+      "provider-onboarding": {
+        "title": "Aufnahme neuer Dienstleister",
+        "category": "Netzwerk von Gesundheitsdienstleistern · Webanwendung",
+        "brief": "Neue Dienstleister durchlaufen unterschiedliche Wege; mit einer gemeinsamen Checkliste war die Aufnahme schwer nachzuverfolgen.",
+        "approach": "Ein Portal mit Anmeldung, einem eigenen Weg für jede Art von Dienstleister, dokumentierten Schritten und einem Verwaltungs-Dashboard, das den Fortschritt zeigt.",
+        "build": "Eine Web-App für die Aufnahme, in der der nächste Schritt und der Gesamtfortschritt leicht zu erkennen sind.",
+        "constraint": "Sechs verschiedene Wege mit unterschiedlichen Dokument- und Prüfanforderungen, umgesetzt in der bestehenden Microsoft-365-Umgebung des Kunden, mit persönlichen Zugängen; jeder Upload wird entweder vollständig oder gar nicht übernommen.",
+        "steps": [
+          "Weg wählen",
+          "Schritte erledigen",
+          "Fortschritt verfolgen"
+        ],
+        "illustration": [
+          "Eingeladen",
+          "Dokumente",
+          "Prüfungen",
+          "Aktiv"
+        ]
+      },
+      "records-dashboard": {
+        "title": "Dashboard für Dienstleister-Daten",
+        "category": "Netzwerk von Gesundheitsdienstleistern · Datenqualität",
+        "brief": "Lücken in den Stammdaten wurden bei der Prüfung von Hand leicht übersehen.",
+        "approach": "Die Datensätze nach Zeitplan prüfen und alles, was Aufmerksamkeit braucht, in einem Dashboard zeigen.",
+        "build": "Ein Dashboard für die Prüfung und Nachverfolgung von Datensätzen.",
+        "constraint": "Die Prüfungen laufen nach Zeitplan über Datensätze, die das Tool nicht bearbeiten kann. Jede Markierung geht zur Korrektur an die für den Datensatz zuständige Person; Daten werden nicht automatisch geändert.",
+        "steps": [
+          "Stammdaten",
+          "Geplante Prüfungen",
+          "Lücken prüfen"
+        ],
+        "illustration": [
+          "Datensatz",
+          "Vollständig",
+          "Fehlt",
+          "Klärung"
+        ]
+      }
+    },
+    "faq": {
+      "online-store": {
+        "question": "Können Sie einen Onlineshop erstellen?",
+        "answer": "Ja. Für die meisten Geschäfte passt ein fertig eingerichteter Shop auf einer etablierten Shop-Plattform: Shop, Produkte, Zahlungen, Versand und Schulung, im Angebot ab {store}. Ungewöhnliche Bestellregeln, individuelle Integrationen oder komplexe Lagerhaltung und Versandabwicklung erfordern einen individuellen Onlineshop, der mit einer Vorstudie und einem schriftlichen Angebot beginnt. Plattform-Abonnements und Transaktionsgebühren kommen gesondert hinzu.",
+        "draft": "Ich möchte über einen individuellen Onlineshop, mögliche Plattformen und den Umfang der Einrichtung sprechen."
+      },
+      "self-editing": {
+        "question": "Kann ich die Website selbst aktualisieren?",
+        "answer": "Ein Redaktionssystem und eine Schulung können in das Angebot aufgenommen werden; sie sind nicht automatisch in jedem Paket enthalten. Sie können auch eine laufende Betreuung oder gesondert vereinbarte Änderungen anfragen. Eigentum, Zugänge und Übergabe werden im Projektvertrag festgehalten.",
+        "draft": "Ich möchte Website-Inhalte selbst aktualisieren und über ein Redaktionssystem und eine Schulung sprechen."
+      },
+      "existing-website": {
+        "question": "Können Sie meine bestehende Website reparieren oder ersetzen?",
+        "answer": "Ja. Schicken Sie mir den Link und beschreiben Sie, was nicht funktioniert. Ein einzelnes, klar umrissenes Problem lässt sich oft als Website-Verbesserung ab {fix} beheben; ein umfassenderes Problem kann einen Neubau erfordern. Domainzugang, bestehende E-Mail, wichtige URLs und Weiterleitungen für Suchmaschinen sind vor der Umstellung Teil jeder Migration.",
+        "draft": "Ich möchte über die Aktualisierung oder den Ersatz einer bestehenden Website und die Planung der Migration sprechen."
+      },
+      "ai-process": {
+        "question": "Wie setzen Sie KI ein?",
+        "answer": "KI gehört in Design und Entwicklung zu den Werkzeugen, mit denen wir Ideen erkunden und Arbeit umsetzen. Gestaltungsentscheidungen, menschliche Prüfung und Tests bleiben Teil des Prozesses.",
+        "draft": "Ich möchte verstehen, welche Rolle KI bei Design, Entwicklung, Prüfung und Tests bei Ihnen spielt."
+      }
+    },
+    "illustrationNote": "Darstellung des Ansatzes mit Beispielzuständen. Kein Screenshot des Produkts.",
+    "confidentialNote": "Identität und Daten des Kunden bleiben vertraulich. Die Illustration zeigt den Ansatz, nicht die gelieferte Oberfläche."
   }
 }

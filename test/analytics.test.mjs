@@ -8,7 +8,7 @@ import {renderPage,languages} from '../premium/render.mjs';
 import dictionaries from '../premium/dictionaries.json' with {type:'json'};
 import {retiredLocales} from '../premium/languages.mjs';
 
-const source=fs.readFileSync(new URL('../public/premium/analytics-19f4b1fa59a9.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../public/premium/analytics-7f34b6672d70.js',import.meta.url),'utf8');
 const id='G-TEST123456'; // Synthetic fixture, never written into the site config.
 function harness({brand='swift',hostname=brand==='swift'?'www.swiftsites.nz':'stackcraft.co.nz',protocol='https:',locale='fr',page='contact',idValue=id,pageLocation,disabled=false}={}){
   const callbacks={},scripts=[];
@@ -89,7 +89,7 @@ test('Stackcraft uses its own production host and service allowlist',()=>{
 
 test('runtime content hash changes the asset URL and prevents reuse of the cached opt-in script',()=>{
   const expected='/premium/analytics-'+createHash('sha256').update(source.replace(/\r\n/g,'\n')).digest('hex').slice(0,12)+'.js';
-  assert.equal(expected,'/premium/analytics-19f4b1fa59a9.js');
+  assert.equal(expected,'/premium/analytics-7f34b6672d70.js');
   const build=fs.readFileSync(new URL('../scripts/build-static.mjs',import.meta.url),'utf8');
   const sources=[...build.matchAll(/src="(\/premium\/analytics[^"]*)"/g)].map(m=>m[1]);
   assert.equal(sources.length,2);assert.ok(sources.every(src=>src===expected));

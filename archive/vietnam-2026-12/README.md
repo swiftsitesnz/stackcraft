@@ -13,7 +13,7 @@ shows their history. Nothing in this folder is imported, built or served.
 | `premium/restored-locales.retired.json`, `premium/update-options-locales.retired.json` | the same six languages' sections of `premium/restored-locales.json` and `premium/update-options-locales.json` |
 | `premium/guide-locales.json` | all nine languages of the `/website-seo-vietnam` guide |
 | `premium/danang-offer.mjs`, `public/premium/danang-offer.css` | the Da Nang launch offer (closed 30/11/2026) |
-| `premium/VI-REVIEW-pricing-2026-10-29.md`, `premium/translations-pricing-2026-10-29/` | translation working files for the 29/10/2026 pricing release, including the French and Spanish drafts. Record only; nothing imported them |
+| `premium/VI-REVIEW-pricing-2026-10-29.md`, `premium/translations-pricing-2026-10-29/`, `premium/copy-pricing-2026-10-29.en.json` | copy and translation working files for the 29/10/2026 pricing release, including the French and Spanish drafts. Record only; nothing imported them |
 | `public/premium/fonts/`, `public/premium/fonts.retired.css` | Be Vietnam Pro (Vietnamese), Manrope (Russian) and Playfair Display (both), their licences and CSS rules |
 
 The dictionaries are as they stood on 30/12/2026. They still say "Currently in Vietnam" and contain

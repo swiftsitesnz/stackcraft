@@ -28,7 +28,7 @@ Malformed IDs fail validation. Keep each brand's real stream separate.
 
 ## Runtime cache version
 
-The loader uses a content-hashed asset pathname, `/premium/analytics-19f4b1fa59a9.js`.
+The loader uses a content-hashed asset pathname, `/premium/analytics-7f34b6672d70.js`.
 This bypasses previously cached opt-in code at the old unversioned URL, including
 SwiftSites’ four-hour Cloudflare/browser cache. If the runtime changes, rename it
 to its new LF-normalised SHA-256 prefix and update all loader references. The cache-version test

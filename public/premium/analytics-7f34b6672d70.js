@@ -7,7 +7,7 @@
   const data=JSON.parse(dataEl.textContent),config=data.analytics;
   if(!config || !/^G-[A-Z0-9]{6,20}$/.test(config.measurementId))return;
   const id=config.measurementId,cookieLifetime=180*24*60*60;
-  const validLocale=['en','fr','es'].includes(data.locale);
+  const validLocale=['en','fr','es','de'].includes(data.locale);
   const productionHost={swift:'www.swiftsites.nz',stack:'stackcraft.co.nz'}[data.brand];
   const production=location.protocol==='https:' && location.hostname===productionHost;
   const knownPage=config.pageLocation?.startsWith('https://'+productionHost+'/') && !/[?#]/.test(config.pageLocation);

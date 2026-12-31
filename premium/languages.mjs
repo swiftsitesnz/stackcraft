@@ -6,6 +6,7 @@ const published=[
  {code:'en',label:'English',og:'en_NZ',html:'en-NZ'},
  {code:'fr',label:'Français',og:'fr_FR'},
  {code:'es',label:'Español',og:'es_ES'},
+ {code:'de',label:'Deutsch',og:'de_DE'},
 ];
 export const localeCodes=published.map(l=>l.code);
 export const languages=Object.fromEntries(published.map(l=>[l.code,l.label]));

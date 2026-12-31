@@ -49,5 +49,22 @@
     "software": "Pages CMS est proposé pour les sites qui s’y prêtent ; le logiciel est actuellement gratuit. Nous confirmerons sa pertinence et sa configuration dans votre proposition.",
     "costs": "Les frais d’hébergement et de domaine sont détaillés dans votre proposition et inclus uniquement si cela est indiqué. Toute assistance supplémentaire et toute modification hors des sections modifiables font l’objet d’un devis avant intervention.",
     "enquiry": "Discuter des options de mise à jour"
+  },
+  "de": {
+    "heading": "Website-Pflege nach Ihren Wünschen.",
+    "intro": "Wählen Sie, wie Änderungen an den Inhalten nach der Übergabe erfolgen.",
+    "managedTitle": "Wir übernehmen Ihre Updates",
+    "managedBody": "Wählen Sie die Website-Betreuung und schicken Sie uns Änderungen an Speisekarten, Aktionen, Preisen, Texten und Fotos.",
+    "managedIncluded": "Überwachung, Wartung, Prüfung der Backups und ein vereinbartes Kontingent für kleinere Änderungen.",
+    "managedLimit": "Ihr Angebot legt Kontingent und Supportzeiten fest. Neue Funktionen und Kampagnen kommen gesondert hinzu.",
+    "managedLink": "Zur Website-Betreuung",
+    "selfTitle": "Selbst aktualisieren",
+    "selfBody": "Möchten Sie Inhalte lieber ohne Wartungsvertrag pflegen? Wir können ein Dashboard für vereinbarte Texte, Fotos und Einträge in dafür eingerichteten Bereichen aufsetzen. Layout und Gestaltung bleiben geschützt.",
+    "example": "Aktion anlegen, Preis eingeben, Foto hochladen und speichern.",
+    "setup": "Einmalige Einrichtung und Schulung: Angebot pro Projekt.",
+    "subscription": "Kein zusätzliches SwiftSites-CMS-Abonnement.",
+    "software": "Für geeignete Websites schlagen wir Pages CMS vor; die Software ist derzeit kostenlos. Eignung und Einrichtung bestätigen wir in Ihrem Angebot.",
+    "costs": "Hosting- und Domainkosten werden in Ihrem Angebot einzeln aufgeführt und sind nur enthalten, wo dies angegeben ist. Zusätzlicher Support und Änderungen außerhalb der bearbeitbaren Bereiche werden vor Arbeitsbeginn angeboten.",
+    "enquiry": "Update-Optionen besprechen"
   }
 }
