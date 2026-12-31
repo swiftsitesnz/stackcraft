@@ -37,7 +37,10 @@ Shared files are edited in swift-sites and copied here, so do steps 1 to 4 there
 6. Vietnamese and Russian: move the fonts back to `public/premium/fonts/` and append the matching rules
    from `fonts.retired.css` to `public/premium/fonts.css` in both repositories. Japanese and Russian also
    had hero-size rules at the end of `public/premium/polish.css`; see the commit below.
-7. Build and run the tests in both repositories.
+7. Update the tests that assert the language is withdrawn: in SwiftSites `tests/premium/locales.test.mjs`,
+   `redirects.test.mjs` and `analytics.test.mjs`; in Stackcraft `test/locales.test.mjs`, `redirects.test.mjs`
+   and `analytics.test.mjs`. Search both test folders for `retiredLocales`, the language code and the list of labels.
+8. Build and run the tests in both repositories.
 
 ## Restore the guide page or the offer
 

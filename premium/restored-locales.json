@@ -391,7 +391,7 @@
   },
   "de": {
     "moreWork": "Weitere Projekte",
-    "swiftWorkTitle": "Andere Unternehmen. Andere Entscheidungen.",
+    "swiftWorkTitle": "Unterschiedliche Unternehmen. Unterschiedliche Entscheidungen.",
     "stackWorkTitle": "Systeme, die zur Arbeit passen.",
     "development": "In Entwicklung",
     "inhouse": "Eigenes Studioprojekt",
@@ -414,7 +414,7 @@
       "emerald": {
         "category": "Bauberatung · Waiheke und Auckland",
         "brief": "Eine Website für ein Unternehmen für Baumanagement und Bauberatung, mit zwei Kernleistungen und der lokalen Verbundenheit im Mittelpunkt.",
-        "approach": "Das bestehende Bild- und Wortzeichen von Emerald beibehalten. Architektur- und Küstenaufnahmen einbinden und ausgewählte Projekte im Kontext der Berufserfahrung hinter dem Unternehmen zeigen.",
+        "approach": "Die bestehende Bild- und Wortmarke von Emerald beibehalten. Architektur- und Küstenaufnahmen einbinden und ausgewählte Projekte im Kontext der Berufserfahrung hinter dem Unternehmen zeigen.",
         "build": "Eine Gestaltungsrichtung mit den klar dargestellten Leistungen Projektmanagement und Beratung, Projektinformationen im Kontext und einer eigenen Seite für Projektanfragen."
       },
       "purchase-order-automation": {
@@ -449,7 +449,7 @@
           "Nächster Schritt"
         ],
         "illustration": [
-          "Eingang",
+          "Überweisung",
           "Vorschläge",
           "Prüfung",
           "Bestätigt"
@@ -497,7 +497,7 @@
     "faq": {
       "online-store": {
         "question": "Können Sie einen Onlineshop erstellen?",
-        "answer": "Ja. Für die meisten Geschäfte passt ein fertig eingerichteter Shop auf einer etablierten Shop-Plattform: Shop, Produkte, Zahlungen, Versand und Schulung, im Angebot ab {store}. Ungewöhnliche Bestellregeln, individuelle Integrationen oder komplexe Lagerhaltung und Versandabwicklung erfordern einen individuellen Onlineshop, der mit einer Vorstudie und einem schriftlichen Angebot beginnt. Plattform-Abonnements und Transaktionsgebühren kommen gesondert hinzu.",
+        "answer": "Ja. Für die meisten Geschäfte passt ein fertig eingerichteter Shop auf einer etablierten Shop-Plattform: Shop, Produkte, Zahlungen, Versand und Schulung, ab {store}. Ungewöhnliche Bestellregeln, individuelle Integrationen oder komplexe Lagerhaltung und Versandabwicklung erfordern einen individuellen Onlineshop, der mit einer Vorstudie und einem schriftlichen Angebot beginnt. Plattform-Abonnements und Transaktionsgebühren kommen gesondert hinzu.",
         "draft": "Ich möchte über einen individuellen Onlineshop, mögliche Plattformen und den Umfang der Einrichtung sprechen."
       },
       "self-editing": {
@@ -507,7 +507,7 @@
       },
       "existing-website": {
         "question": "Können Sie meine bestehende Website reparieren oder ersetzen?",
-        "answer": "Ja. Schicken Sie mir den Link und beschreiben Sie, was nicht funktioniert. Ein einzelnes, klar umrissenes Problem lässt sich oft als Website-Verbesserung ab {fix} beheben; ein umfassenderes Problem kann einen Neubau erfordern. Domainzugang, bestehende E-Mail, wichtige URLs und Weiterleitungen für Suchmaschinen sind vor der Umstellung Teil jeder Migration.",
+        "answer": "Ja. Schicken Sie mir den Link und beschreiben Sie, was nicht funktioniert. Ein einzelnes, klar umrissenes Problem lässt sich oft als Website-Verbesserung ab {fix} beheben; ein umfassenderes Problem kann einen Neuaufbau erfordern. Domainzugang, bestehende E-Mail, wichtige URLs und Weiterleitungen für Suchmaschinen sind vor der Umstellung Teil jeder Migration.",
         "draft": "Ich möchte über die Aktualisierung oder den Ersatz einer bestehenden Website und die Planung der Migration sprechen."
       },
       "ai-process": {

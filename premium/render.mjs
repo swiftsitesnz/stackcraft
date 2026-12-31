@@ -2,7 +2,7 @@ import {measurementId} from './analytics.mjs';
 import {updateOptions} from './update-options.mjs';
 import {restoredRoutes,restoredCaseTitle,restoredCaseBrief,restoredPortfolio,restoredCasePage,restoredFeaturedProjects,practicalFaq,restoredFaqTopics} from './restored-content.mjs';
 import catalogue from './catalogue.json' with {type:'json'};
-import {CURRENCIES,pagesFor,productsOnPage,groupsFor,budgetsFor,fromAmount,formatUSDRange,displayEntries} from './pricing.mjs';
+import {CURRENCIES,pagesFor,productsOnPage,groupsFor,budgetsFor,contentUpdatesTier,fromAmount,formatUSDRange,displayEntries} from './pricing.mjs';
 import {languages,ogLocales} from './languages.mjs';
 import dictionaries from './dictionaries.json' with {type:'json'};
 import * as A from './artefacts.mjs';
@@ -35,7 +35,7 @@ export function renderPage(brand='swift',locale='en',page=''){
  const pageFrom=pg=>fromHtml(`from:${brand}:${pg}`,fromAmount(productsOnPage(brand,pg)));
  const pageTitle=pg=>d['pg_'+pg+'_title']?t('pg_'+pg+'_title'):t(pg+'Name');
  const productHref=o=>path('services/'+o.page)+(o.page!==o.id?'#'+o.id:'');
- const updates=(onCare=false)=>brand==='swift'?updateOptions({locale,path,carePrice:pageFrom('care')+`<span class="tax-note">${t('applicableTax')}</span>`,onCare}):'';
+ const updates=(onCare=false)=>brand==='swift'?updateOptions({locale,path,carePrice:fromHtml('from:swift:content-updates',fromAmount([contentUpdatesTier()]))+`<span class="tax-note">${t('applicableTax')}</span>`,onCare}):'';
  const image=(file,alt,cls='',lazy=true)=>`<img class="${cls}" src="/premium/${file}" alt="${t(alt)}" ${lazy?'loading="lazy"':'fetchpriority="high"'} width="${file==='po-validator-interface-v3.webp'?1536:1280}" height="${file==='po-validator-interface-v3.webp'?1024:800}">`;
  const portrait=cls=>`<img class="${cls}" src="/premium/eli-mitchell-v2.webp" alt="${t('portraitAlt')}" width="600" height="750" loading="lazy">`;
  const framed=(file,featureKey,label,cls='',eager=false)=>`<figure class="detail-figure ${cls}"><div class="desktop-device"><div class="browser-chrome" aria-hidden="true"><span>● ● ●</span><span>${esc(label)}</span></div><img src="/premium/${file}" alt="${esc(label)} — ${t(featureKey)}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} width="1280" height="800"></div><figcaption>${t(featureKey)} · ${t('detailFrom')}</figcaption></figure>`;

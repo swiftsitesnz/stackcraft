@@ -66,7 +66,7 @@ test('prices endpoint supports four currencies, rejects others and reports upstr
 });
 test('base USD prices load from actual catalogue without fetching exchange rates',async()=>{
   const res=response();await createPrices()({method:'GET',query:{currency:'USD'}},res);
-  assert.equal(res.code,200);assert.equal(res.headers['Cache-Control'],'public, max-age=300, s-maxage=3600');assert.equal(res.body.prices.consult.min,349);assert.equal(res.body.prices.app.min,12000);
+  assert.equal(res.code,200);assert.equal(res.headers['Cache-Control'],'public, max-age=300, s-maxage=3600, stale-while-revalidate=60');assert.equal(res.body.prices.consult.min,349);assert.equal(res.body.prices.app.min,12000);
 });
 test('budget bands from the shared catalogue are accepted and arrive readable; old service-style budgets are rejected',async()=>{
   const messages=[];const handler=createHandler({sendEmail:async m=>{messages.push(m);return {data:{id:'ok'}}}});

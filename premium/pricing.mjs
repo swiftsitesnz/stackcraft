@@ -18,9 +18,12 @@ export const budgetIds=brand=>[...budgetsFor(brand).map(b=>b.id),...catalogue.bu
 // The lowest entry price on a page or in a group, used for "From USD …" lines.
 export function fromAmount(products){const list=products.filter(Boolean);if(!list.length)return null;const o=list.reduce((a,b)=>a.min<=b.min?a:b);return {min:o.min,max:o.min,unit:o.unit}}
 
+// The care tier whose scope includes content changes; Technical care (caretech) excludes them.
+export const contentUpdatesTier=()=>productById('carecontent');
+
 // Every amount the site can display, keyed for data-price attributes.
 // Base products and scenarios use their id;
-// "from" amounts use `from:<brand>:<page|group>`; budget bands use `budget:<brand>:<id>`.
+// "from" amounts use `from:<brand>:<page|group|content-updates>`; budget bands use `budget:<brand>:<id>`.
 export function displayEntries(){
  const out={};
  for(const o of [...catalogue.offers,...catalogue.scenarios])out[o.id]={min:o.min,max:o.max,plus:!!o.plus};
@@ -29,6 +32,7 @@ export function displayEntries(){
   for(const g of groupsFor(brand)){const f=fromAmount(g.products);if(f)out[`from:${brand}:group-${g.id}`]={min:f.min,max:f.max,plus:false,from:true}}
   for(const b of budgetsFor(brand))out[`budget:${brand}:${b.id}`]={min:b.min,max:b.max,plus:!!b.plus,upTo:!!b.upTo};
  }
+ const updates=fromAmount([contentUpdatesTier()]);if(updates)out['from:swift:content-updates']={min:updates.min,max:updates.max,plus:false,from:true};
  return out;
 }
 

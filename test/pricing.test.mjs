@@ -106,3 +106,12 @@ test('the selector offers four currencies, NZD first, and site.js accepts the sa
 test('FAQ prices come from the catalogue and convert with the rest of the page',()=>{
  for(const loc of Object.keys(dictionaries)){const html=renderPage('swift',loc,'');assert.ok(!/\{(fix|store)\}/.test(html),loc);assert.ok(html.includes('data-price="from:swift:fix"'),loc);assert.ok(html.includes('data-price="from:swift:commerce"'),loc)}
 });
+
+test('the "we handle your updates" box quotes the care tier that includes content changes',()=>{
+ const tier=catalogue.offers.find(o=>o.id==='carecontent');
+ for(const loc of Object.keys(dictionaries))for(const page of ['','services','investment']){
+  const box=renderPage('swift',loc,page).match(/class="update-option-price">(.*?)<\/div>/s);assert.ok(box,loc+'/'+page);
+  assert.ok(box[1].includes('data-price="from:swift:content-updates">USD '+tier.min+'<'),loc+'/'+page);
+ }
+ assert.deepEqual([displayEntries()['from:swift:content-updates'].min,displayEntries()['from:swift:care'].min],[99,49]);
+});

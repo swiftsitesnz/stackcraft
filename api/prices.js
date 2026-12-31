@@ -13,7 +13,7 @@ function createHandler(load = () => import('../premium/prices.mjs')) {
       const {convertedCatalogue} = await load();
       const catalogue = await convertedCatalogue(currency);
       const {PRICE_CACHE_SECONDS} = await import('../premium/pricing.mjs');
-      res.setHeader('Cache-Control', `public, max-age=300, s-maxage=${PRICE_CACHE_SECONDS}`);
+      res.setHeader('Cache-Control', `public, max-age=300, s-maxage=${PRICE_CACHE_SECONDS}, stale-while-revalidate=60`);
       return res.status(200).json(catalogue);
     } catch {
       res.setHeader('Cache-Control','no-store');
