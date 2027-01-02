@@ -80,22 +80,23 @@ test('pricing files are identical to the recorded lock shared with the sibling r
 });
 
 // site.js in a minimal browser stand-in: currency precedence and the failure fallback.
-function runSite({locale='en',saved=null,fetchOk=true}){
- const store=new Map(saved?[['premium-currency',saved]]:[]);const fetched=[];const listeners={};
+function runSite({locale='en',saved=null,legacy=null,fetchOk=true}){
+ const store=new Map([...(saved?[['premium-currency-nz',saved]]:[]),...(legacy?[['premium-currency',legacy]]:[])]);const fetched=[];const listeners={};
  const el=(extra={})=>new Proxy({value:'USD',textContent:'',dataset:{},classList:{toggle(){},add(){},remove(){},contains(){return false}},style:{},options:[],elements:{},addEventListener(t,f){listeners[t]=f},setAttribute(){},removeAttribute(){},getAttribute(){return null},querySelector(){return el()},querySelectorAll(){return []},closest(){return null},focus(){},remove(){},...extra},{get(t,k){return k in t?t[k]:undefined},set(t,k,v){t[k]=v;return true}});
  const shell=el();const shown=[];shell.classList.add=c=>shown.push(c);const currency=el();const amount=el({dataset:{price:'compact'},textContent:'USD 450–800'});
  const data={locale,page:'',words:{menu:'Menu',close:'Close',fxUpdated:'Updated',fxUnavailable:'Unavailable'},basePrices:displayEntries()};
  const document={getElementById:id=>id==='site-data'?el({textContent:JSON.stringify(data)}):null,querySelector:s=>s==='#currency'?currency:s==='.enquiry-form'?null:s==='.premium-site'?shell:el(),querySelectorAll:s=>s==='[data-price]'?[amount]:[],addEventListener(){}};
- const window={};const ctx={window,document,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},location:{search:'',hash:'',assign(){}},fetch:async url=>{fetched.push(url);if(!fetchOk)return {ok:false};const c=new URL(url,'https://x').searchParams.get('currency');return {ok:true,json:async()=>({currency:c,date:new Date().toISOString(),prices:{compact:{min:c==='USD'?450:450*(c==='NZD'?1.6:.9),max:c==='USD'?800:800*(c==='NZD'?1.6:.9),plus:false}}})}},Intl,Date,URL,URLSearchParams,JSON,Math,Number,String,Object,Array,Error,Promise,console,setTimeout,IntersectionObserver:undefined};
+ const window={};const ctx={window,document,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},location:{search:'',hash:'',assign(){}},fetch:async url=>{fetched.push(url);if(!fetchOk)return {ok:false};const c=new URL(url,'https://x').searchParams.get('currency');return {ok:true,json:async()=>({currency:c,date:new Date().toISOString(),prices:{compact:{min:c==='USD'?450:450*(c==='NZD'?1.6:.9),max:c==='USD'?800:800*(c==='NZD'?1.6:.9),plus:false}}})}},Intl,Date,URL,URLSearchParams,JSON,Math,Number,String,Object,Array,Error,Promise,console,setTimeout,IntersectionObserver:undefined};
  vm.runInNewContext(fs.readFileSync(new URL('../public/premium/site.js',import.meta.url),'utf8'),ctx);
  return {store,fetched,currency,amount,shown,flush:()=>new Promise(r=>setTimeout(r,20))};
 }
 test('currency precedence: a saved choice wins; every language otherwise starts in NZD without saving it',async()=>{
- let s=runSite({locale:'fr',saved:'EUR'});await s.flush();assert.equal(s.fetched.length,1);assert.ok(s.fetched[0].includes('currency=EUR'));assert.equal(s.store.get('premium-currency'),'EUR');assert.equal(s.currency.value,'EUR');
- for(const locale of Object.keys(dictionaries)){s=runSite({locale});await s.flush();assert.ok(s.fetched[0].includes('currency=NZD'),locale);assert.equal(s.store.has('premium-currency'),false);assert.equal(s.currency.value,'NZD');assert.ok(s.amount.textContent.startsWith('≈ NZD'));assert.deepEqual(s.shown,['fx-ready'])}
+ let s=runSite({locale:'fr',saved:'EUR'});await s.flush();assert.equal(s.fetched.length,1);assert.ok(s.fetched[0].includes('currency=EUR'));assert.equal(s.store.get('premium-currency-nz'),'EUR');assert.equal(s.currency.value,'EUR');
+ s=runSite({legacy:'USD'});await s.flush();assert.ok(s.fetched[0].includes('currency=NZD'),'a choice saved before the NZ release is dropped');assert.equal(s.currency.value,'NZD');assert.equal(s.store.has('premium-currency'),false);assert.equal(s.store.has('premium-currency-nz'),false);
+ for(const locale of Object.keys(dictionaries)){s=runSite({locale});await s.flush();assert.ok(s.fetched[0].includes('currency=NZD'),locale);assert.equal(s.store.has('premium-currency-nz'),false);assert.equal(s.currency.value,'NZD');assert.ok(s.amount.textContent.startsWith('≈ NZD'));assert.deepEqual(s.shown,['fx-ready'])}
  s=runSite({saved:'USD'});await s.flush();assert.equal(s.fetched.length,0,'a saved USD choice needs no rates');assert.equal(s.currency.value,'USD');assert.equal(s.amount.textContent,'USD 450–800');assert.deepEqual(s.shown,['fx-ready']);
  s=runSite({saved:'VND'});await s.flush();assert.ok(s.fetched[0].includes('currency=NZD'),'a withdrawn currency falls back to the default');
- s=runSite({fetchOk:false});await s.flush();assert.equal(s.currency.value,'USD');assert.equal(s.amount.textContent,'USD 450–800');assert.equal(s.store.has('premium-currency'),false);assert.deepEqual(s.shown,['fx-ready'],'amounts are revealed when rates fail');
+ s=runSite({fetchOk:false});await s.flush();assert.equal(s.currency.value,'USD');assert.equal(s.amount.textContent,'USD 450–800');assert.equal(s.store.has('premium-currency-nz'),false);assert.deepEqual(s.shown,['fx-ready'],'amounts are revealed when rates fail');
 });
 test('the selector offers four currencies, NZD first, and site.js accepts the same list',()=>{
  assert.deepEqual(CURRENCIES,['NZD','USD','EUR','AUD']);
